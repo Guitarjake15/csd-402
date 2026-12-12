@@ -1,5 +1,5 @@
 /*
- * Name: Jake
+ * Name: Jacob Richman
  * Course: CSD-402
  * Module: 9
  * Assignment: File Handling
@@ -20,38 +20,33 @@ public class Program2 {
 
         try {
 
-            // Create file if it doesn't exist
-            if (file.createNewFile()) {
-                System.out.println("File created: " + file.getName());
-            } else {
-                System.out.println("File already exists. Appending data.");
-            }
-
-            // Append 10 random numbers
             FileWriter writer = new FileWriter(file, true);
 
             for (int i = 0; i < 10; i++) {
-                writer.write(random.nextInt(100) + " ");
+
+                int number = random.nextInt(100);
+
+                writer.write(number + " ");
             }
 
             writer.write(System.lineSeparator());
 
             writer.close();
 
-            // Reopen and read file
-            System.out.println("\nContents of data.file:");
-
             Scanner reader = new Scanner(file);
 
+            System.out.println("Contents of data.file:");
+
             while (reader.hasNextLine()) {
+
                 System.out.println(reader.nextLine());
             }
 
             reader.close();
 
         } catch (IOException e) {
-            System.out.println("An error occurred.");
-            e.printStackTrace();
+
+            System.out.println("Error processing file.");
         }
     }
 }

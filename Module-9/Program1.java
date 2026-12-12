@@ -1,3 +1,10 @@
+/*
+ * Name: Jacob Richman
+ * Course: CSD-402
+ * Module 9 Assignment
+ * Program 1 - ArrayList and Exception Handling
+ */
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -5,6 +12,7 @@ public class Program1 {
 
     public static void main(String[] args) {
 
+        // Create ArrayList with at least 10 Strings
         ArrayList<String> colors = new ArrayList<>();
 
         colors.add("Red");
@@ -18,9 +26,9 @@ public class Program1 {
         colors.add("Pink");
         colors.add("Brown");
 
-        System.out.println("Contents of ArrayList:");
+        // Display ArrayList using for-each loop
+        System.out.println("Available Colors:");
 
-        // For-each loop
         for (String color : colors) {
             System.out.println(color);
         }
@@ -29,17 +37,25 @@ public class Program1 {
 
         System.out.print("\nEnter an index number (0-9): ");
 
-        // Autoboxing
-        Integer userChoice = input.nextInt();
-
         try {
-            String selectedColor = colors.get(userChoice);
 
-            System.out.println("Element selected: " + selectedColor);
+            String userInput = input.nextLine();
 
-        } catch (IndexOutOfBoundsException e) {
+            // Demonstrates Autoboxing
+            Integer index = Integer.valueOf(userInput);
 
-            System.out.println("Exception thrown: Out of Bounds");
+            System.out.println("\nYou selected: " + colors.get(index));
+
+        }
+        catch (IndexOutOfBoundsException e) {
+
+            System.out.println("Exception has been thrown: Out of Bounds");
+
+        }
+        catch (NumberFormatException e) {
+
+            System.out.println("Exception has been thrown: Out of Bounds");
+
         }
 
         input.close();
